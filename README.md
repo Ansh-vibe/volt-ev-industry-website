@@ -4,12 +4,13 @@ Full-stack EV industry website: minimal white/black landing page matching the
 reference design ("LET'S RIDE THE FUTURE.", spec cards, 01 carousel), a real
 models catalogue, authenticated test-ride booking, and an admin console.
 
-## Live deployment (placeholders — set after deploy)
+## Live deployment
 
-- **Web:** _TBD (Vercel project at repo root)_
-- **API:** _TBD (Vercel project with root directory `backend/`)_ — health at `/api/health`
-- **Database:** Supabase PostgreSQL; migrations + seed run during the API
-  project's Vercel build (`backend/vercel.json`).
+- **Web:** https://volt-ev-web.vercel.app
+- **API health:** https://volt-ev-api.vercel.app/api/health
+- **GitHub:** https://github.com/Ansh-vibe/volt-ev-industry-website
+- **Database:** Neon PostgreSQL (Vercel Marketplace); migrations + seed run
+  during the API project's Vercel build (`backend/vercel.json`).
 
 ## Stack
 
