@@ -1,0 +1,81 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum ModelCategory {
+  SCOOTER
+  MOTORCYCLE
+  MOPED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String            @id @default(uuid()) @db.Uuid
+  name         String            @db.VarChar(100)
+  email        String            @unique @db.VarChar(254)
+  passwordHash String            @db.VarChar(100)
+  role         Role              @default(USER)
+  createdAt    DateTime          @default(now()) @db.Timestamptz(3)
+  bookings     TestRideBooking[]
+}
+
+model EvModel {
+  id           String            @id @default(uuid()) @db.Uuid
+  code         String            @unique @db.VarChar(40)
+  name         String            @db.VarChar(120)
+  category     ModelCategory
+  tagline      String            @db.VarChar(200)
+  description  String
+  imageUrl     String            @db.VarChar(500)
+  priceInr     Decimal           @db.Decimal(12, 2)
+  weightLbs    Int
+  topSpeedMph  Int
+  rangeMiles   Int
+  torqueNm     Int
+  slopePercent Int
+  brakes       String            @db.VarChar(80)
+  batteryKwh   Decimal           @db.Decimal(6, 2)
+  chargeHours  Decimal           @db.Decimal(5, 2)
+  isActive     Boolean           @default(true)
+  createdAt    DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime          @updatedAt @db.Timestamptz(3)
+  bookings     TestRideBooking[]
+
+  @@index([category, isActive])
+  @@index([priceInr])
+}
+
+model TestRideBooking {
+  id        String        @id @default(uuid()) @db.Uuid
+  userId    String        @db.Uuid
+  modelId   String        @db.Uuid
+  rideDate  DateTime      @db.Date
+  timeSlot  String        @db.VarChar(20)
+  city      String        @db.VarChar(80)
+  phone     String        @db.VarChar(20)
+  status    BookingStatus @default(PENDING)
+  createdAt DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime      @updatedAt @db.Timestamptz(3)
+  user      User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  model     EvModel       @relation(fields: [modelId], references: [id], onDelete: Restrict)
+
+  @@index([userId, rideDate])
+  @@index([modelId, rideDate, status])
+  @@index([status, rideDate])
+}
